@@ -1,0 +1,324 @@
+ 1. HALAMAN UTAMA (index.php) — Daftar Produk
+Tampilan:
+
+Navbar atas: Logo + tombol "Keranjang" + tombol "Login/Register"
+Hero Section: Banner promosi toko
+Grid produk (Bootstrap Card) — 5 produk dengan gambar dari asset/img/1.jpg sampai 5.jpg
+Setiap card berisi:
+Gambar produk
+Nama produk
+Harga
+Tombol "Tambah ke Keranjang"
+Footer: Informasi toko & copyright
+Contoh layout card:
+
+html
+
+
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+⌄
+⌄
+⌄
+<div class="col-md-4 mb-4">
+  <div class="card">
+    <img src="asset/img/1.jpg" class="card-img-top" alt="Produk 1">
+    <div class="card-body">
+      <h5 class="card-title">Produk 1</h5>
+      <p class="card-text">Rp 150.000</p>
+      <button class="btn btn-primary">Tambah ke Keranjang</button>
+    </div>
+  </div>
+</div>
+🛒 2. HALAMAN KERANJANG (cart.php)
+Tampilan:
+
+Judul: “Keranjang Belanja Anda”
+Tabel Bootstrap:
+Kolom: Gambar, Nama Produk, Harga, Jumlah, Total, Aksi (Hapus)
+Ringkasan belanja di bawah tabel: Total harga, tombol “Lanjut ke Checkout”
+Jika keranjang kosong → tampilkan pesan “Keranjang Anda kosong”
+Contoh tabel:
+
+html
+
+
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+⌄
+⌄
+⌄
+⌄
+⌄
+⌄
+<table class="table">
+  <thead>
+    <tr>
+      <th>Gambar</th>
+      <th>Produk</th>
+      <th>Harga</th>
+      <th>Jumlah</th>
+      <th>Total</th>
+      <th>Aksi</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><img src="asset/img/1.jpg" width="50"></td>
+      <td>Produk 1</td>
+      <td>Rp 150.000</td>
+      <td><input type="number" value="1" min="1"></td>
+      <td>Rp 150.000</td>
+      <td><button class="btn btn-danger btn-sm">Hapus</button></td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="text-end">
+  <h4>Total: Rp 150.000</h4>
+  <a href="checkout.php" class="btn btn-success">Lanjut ke Checkout</a>
+</div>
+💳 3. HALAMAN CHECKOUT (checkout.php)
+Alur:
+
+Jika user belum login → redirect ke login.php atau tampilkan form login/register di halaman ini.
+Jika sudah login → tampilkan:
+Ringkasan pesanan (produk, jumlah, total)
+Form alamat pengiriman:
+Nama penerima
+Alamat lengkap
+No. HP
+Metode pembayaran (opsional: transfer bank, COD, dll)
+Tombol “Konfirmasi Pesanan”
+Layout form:
+
+html
+
+
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+⌄
+⌄
+⌄
+⌄
+<h3>Alamat Pengiriman</h3>
+<form>
+  <div class="mb-3">
+    <label>Nama Penerima</label>
+    <input type="text" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label>Alamat Lengkap</label>
+    <textarea class="form-control" rows="3" required></textarea>
+  </div>
+  <div class="mb-3">
+    <label>No. Handphone</label>
+    <input type="text" class="form-control" required>
+  </div>
+  <button type="submit" class="btn btn-primary">Konfirmasi Pesanan</button>
+</form>
+📝 4. FORM PENDAFTARAN USER (register.php)
+Wajib diisi user sebelum checkout
+
+Form:
+
+Nama lengkap
+Email (unik)
+Password
+Konfirmasi password
+No. HP
+Alamat (opsional saat register, wajib saat checkout)
+Layout:
+
+html
+
+
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+⌄
+⌄
+⌄
+⌄
+⌄
+⌄
+<form>
+  <h3>Daftar Akun Baru</h3>
+  <div class="mb-3">
+    <label>Nama Lengkap</label>
+    <input type="text" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label>Email</label>
+    <input type="email" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label>Password</label>
+    <input type="password" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label>Konfirmasi Password</label>
+    <input type="password" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label>No. Handphone</label>
+    <input type="text" class="form-control" required>
+  </div>
+  <button type="submit" class="btn btn-success">Daftar</button>
+  <p>Sudah punya akun? <a href="login.php">Login di sini</a></p>
+</form>
+🔐 5. FORM LOGIN (login.php)
+Untuk user dan admin (bedakan role nanti di script)
+
+Form:
+
+Email
+Password
+Tombol “Login”
+Link “Belum punya akun? Daftar”
+html
+
+
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+⌄
+⌄
+⌄
+<form>
+  <h3>Login</h3>
+  <div class="mb-3">
+    <label>Email</label>
+    <input type="email" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label>Password</label>
+    <input type="password" class="form-control" required>
+  </div>
+  <button type="submit" class="btn btn-primary">Login</button>
+  <p>Belum punya akun? <a href="register.php">Daftar di sini</a></p>
+</form>
+👨‍💼 HALAMAN ADMIN
+🖥️ 6. DASHBOARD ADMIN (admin/index.php)
+Tampilan:
+
+Sidebar menu: Produk, Pesanan, Pengguna, Logout
+Statistik ringkas: Jumlah produk, pesanan baru, total pengguna
+Tabel ringkasan pesanan terbaru
+🧾 7. KELOLA PRODUK (admin/products.php)
+Fitur:
+
+Tabel daftar produk (ID, Nama, Harga, Stok, Gambar, Aksi)
+Tombol “Tambah Produk Baru” → Modal/form input:
+Nama produk
+Harga
+Deskripsi
+Upload gambar (akan disimpan di asset/img/ dengan nama sesuai urutan: 6.jpg, 7.jpg, dst)
+Stok
+Tombol Edit & Hapus per baris
+📦 8. KELOLA PESANAN (admin/orders.php)
+Tampilan:
+
+Tabel pesanan: ID Pesanan, User, Tanggal, Total, Status (Baru/Diproses/Dikirim/Selesai), Aksi (Ubah Status)
+Filter berdasarkan status
+Detail pesanan bisa diklik → modal/detail
+👥 9. KELOLA PENGGUNA (admin/users.php)
+Tampilan:
+
+Tabel: ID, Nama, Email, No HP, Role (User/Admin), Aksi (Edit/Hapus)
+Tombol “Tambah Admin” (opsional)
+🎯 CATATAN DESAIN
+Gunakan Bootstrap 5 (CDN) untuk mempercepat development.
+Warna tema: Biru & Putih (default Bootstrap) atau custom sesuai brand.
+Responsive: mobile & desktop friendly.
+Gambar produk diambil dari asset/img/1.jpg sampai 5.jpg sesuai permintaan.
+User wajib daftar & login sebelum checkout.
+Admin login menggunakan form yang sama, bedakan role di database.
+✅ NEXT STEP (Setelah Desain)
+Setelah desain ini disetujui, langkah berikutnya adalah:
+
+Buat database MySQL (tabel: users, products, cart, orders, order_items)
+Implementasi PHP untuk setiap halaman
+Integrasi fungsi CRUD
+Session & autentikasi
+Upload gambar produk (untuk admin)
+Fitur pencarian & filter (opsional)
